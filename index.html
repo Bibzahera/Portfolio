@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bibi Zahera | Python Full Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',sans-serif;
+}
+body{
+  color:#e2e8f0;
+  scroll-behavior:smooth;
+  background: linear-gradient(135deg,#020617,#0f172a,#020617);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+/* Header */
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 8%;
+  position:fixed;
+  top:0;
+  width:100%;
+  backdrop-filter: blur(12px);
+  background: rgba(2,6,23,0.7);
+  z-index:1000;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+header .profile-pic{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid #38bdf8;
+  margin-right:15px;
+}
+nav a{
+color:#cbd5f5;
+text-decoration:none;
+margin-left:25px;
+font-weight:500;
+transition:0.3s;}
+nav a:hover, 
+nav a.active{color:#38bdf8;font-weight:700;}
+
+/* Hero */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:flex-start;}
+.hero h1{
+font-size:64px;
+line-height:1.05;
+letter-spacing:-1px;
+}
+.hero h2.sub-title{
+font-size:28px;
+font-weight:500;
+color:#94a3b8;
+margin-top:10px;
+}
+.hero p{
+margin-top:24px;
+font-size:18px;
+max-width:650px;
+color:#94a3b8;
+}
+.buttons{
+margin-top:40px;
+}
+.btn{
+padding:14px 28px;
+border-radius:10px;
+border:none;
+cursor:pointer;
+font-weight:600;
+margin-right:15px;
+transition:0.35s;
+font-size:15px;
+}
+.primary{
+background:#38bdf8;
+color:#020617;
+}
+.primary:hover{
+  transform:translateY(-4px);
+  box-shadow:0 15px 35px rgba(56,189,248,0.35);
+}
+.outline{
+  background:transparent;
+  border:1px solid #38bdf8;
+  color:#38bdf8;
+}
+.outline:hover{
+  background:#38bdf8;
+  color:#020617;
+}
+
+/* Sections */
+section{
+  padding:120px 8%;
+}
+.section-title{
+  font-size:38px;
+  margin-bottom:60px;
+  position:relative;
+  display:inline-block;
+}
+.section-title::after{
+  content:'';
+  width:65%;
+  height:3px;
+  background:#38bdf8;
+  position:absolute;
+  bottom:-12px;
+  left:0;
+}
+
+/* About Slider */
+.about-container {
+  position: relative;
+  overflow: hidden;
+  min-height: 320px;
+}
+
+.about-box {
+  position: absolute;
+  inset: 0;
+  background: #020617;
+  padding: 40px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: transform 0.8s ease-in-out, opacity 0.8s ease-in-out;
+}
+
+
+/* Skills */
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:22px;
+}
+.skill{
+  background:#020617;
+  padding:20px;
+  border-radius:14px;
+  text-align:center;
+  transition:0.6s;
+  border:1px solid rgba(255,255,255,0.05);
+  font-weight:500;
+  opacity:0;
+  transform:translateY(50px);
+}
+.skill:hover{
+  border-color:#38bdf8;
+  transform:translateY(-8px);
+  box-shadow:0 15px 30px rgba(0,0,0,0.4);
+}
+.skill-bar{
+  background:#0f172a;
+  border-radius:10px;
+  margin-top:10px;
+  height:8px;
+  overflow:hidden;
+}
+.skill-fill{
+  background:#38bdf8;
+  height:100%;
+  width:0;
+  transition:width 1s ease-in-out;
+  border-radius:10px;
+}
+
+/* Projects */
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:35px;
+}
+.project{
+  
+  background:#020617;
+  padding:25px;
+  border-radius:18px;
+  transition:0.4s;
+  border:1px solid rgba(255,255,255,0.05);
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.project::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,transparent,rgba(56,189,248,0.18),transparent);
+  opacity:0;
+  transition:0.5s;
+}
+.project:hover::before{
+  opacity:1;
+}
+.project:hover{
+  transform:translateY(-12px) scale(1.05) rotateZ(1deg);
+  box-shadow:0 25px 50px rgba(56,189,248,0.5);
+}
+.project h3{
+  transition:0.4s;
+   margin-bottom:10px;
+}
+.project:hover h3{
+  color:#38bdf8;
+}
+.project-pic{
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  display: block;
+
+
+}
+/* Contact & Footer */
+.contact{
+  text-align:center;
+  background:#020617;
+  border-radius:20px;
+  padding:60px 20px;
+  border:1px solid rgba(255,255,255,0.05);
+}
+footer{
+  text-align:center;
+  padding:30px;
+  color:#64748b;
+  border-top:1px solid rgba(255,255,255,0.05);
+  margin-top:80px;
+}
+
+/* Back to top */
+#backTop{
+  position:fixed;
+  bottom:40px;
+  right:40px;
+  padding:12px 18px;
+  background:#38bdf8;
+  color:#020617;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  display:none;
+  z-index:1000;
+}
+#backTop:hover{
+  box-shadow:0 0 15px #38bdf8,0 0 25px #38bdf8,0 0 35px #38bdf8;
+  transform:translateY(-4px);
+}
+
+@keyframes gradientBG{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+#typing-text .name { 
+  color: #38bdf8;
+   font-weight:700; }
+
+@media(max-width:900px){
+  .hero h1{font-size:42px}
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <img src="./images/profile.jpeg" alt="Profile" class="profile-pic">
+  <nav>
+    <a href="#">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- Hero -->
+<!-- Hero -->
+<section class="hero">
+  <h1 id="typing-text"></h1>
+  <h2 class="sub-title">Python Full Stack Developer | Django & React Specialist</h2>
+  <p>
+  Passionate Python Full Stack Developer with strong expertise in Django, React.js, and modern web technologies. I build scalable, responsive, and user-focused applications, and I enjoy transforming real-world problems into efficient digital solutions.
+  </p>
+  <div class="buttons">
+    <button class="btn primary" onclick="scrollToSection('projects')">View Projects</button>
+    <button class="btn outline" onclick="scrollToSection('contact')">Hire Me</button>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <h2 class="section-title">About Me</h2>
+  <div class="about-container">
+
+    <!-- Slide 1 -->
+    <div class="about-box">
+      <p>
+Hi! I'm Bibi Zahera, a passionate Python Full Stack Developer focused on building scalable and user-friendly web applications. I enjoy transforming real-world challenges into efficient digital solutions.<br><br>
+
+Before transitioning fully into tech, I worked at <b>NoBroker.com</b> as an Owner Relationship Manager, where I strengthened my communication, coordination, and analytical skills. Working closely with clients and internal teams helped me develop a business-oriented mindset that I now apply while building software solutions.
+</p>
+
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="about-box">
+      <h3>Education</h3>
+      <p><b>Bachelor of Computer Applications</b><br>Oxford College of Computer Applications — 89% (2024)</p>
+      <p><b>Pre-University Course (PUC)</b><br>G.P.U. College, Mundgod — 78.5% (2021)</p>
+      <p><b>SSLC</b><br>G.U.H.P.S. Pala — 78.8% (2018)</p>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="about-box">
+      <h3>Professional Strengths</h3>
+      <p>
+      ✔ Strong understanding of frontend and backend integration<br>
+      ✔ Experience working with REST APIs and database management<br>
+      ✔ Good knowledge of authentication systems and CRUD operations<br>
+      ✔ Problem-solving mindset with clean coding practices<br>
+      ✔ Quick learner with strong adaptability to new technologies
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!--  skills -->
+  <section id="skills">
+  <h2 class="section-title">Technical Skills</h2>
+  <div class="skills-grid">
+    <div class="skill">Python<div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+    <div class="skill">Django<div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+    <div class="skill">React.js<div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+    <div class="skill">JavaScript<div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+    <div class="skill">HTML<div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+    <div class="skill">CSS<div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+    <div class="skill">Oracle / SQL<div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+    <div class="skill">C<div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div></div>
+    <div class="skill">Java<div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div></div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <h2 class="section-title">Featured Projects</h2>
+  <div class="projects-grid">
+
+    <!-- Project 1 -->
+    <div class="project">
+      <img src="./images/crop-p1.png" alt="Crop Diagnosis Project Screenshot" class="project-pic">
+      <h3>Crop Diagnosis & Treatment System</h3>
+      <p>
+      Built an intelligent crop disease detection system using ResNet-152 CNN. The system provides accurate disease prediction and suggests suitable treatment guidance for farmers.
+      </p>
+      <div class="links">
+        <a href="https://github.com/demo" target="_blank">GitHub</a> | 
+        <a href="https://example.com" target="_blank">Live Demo</a>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project">
+      <img src="./images/night-bight.png" alt="Knight Bight Website Screenshot" class="project-pic">
+      <h3>Knight Bight</h3>
+      <p>
+      A fully responsive website built using HTML and CSS, focusing on clean UI design, layout structure, and mobile-first responsiveness.
+      </p>
+      <div class="links">
+        <a href="https://github.com/demo" target="_blank">GitHub</a> | 
+        <a href="https://example.com" target="_blank">Live Demo</a>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="project">
+      <img src="./images/blog.png" alt="Blog Application Screenshot" class="project-pic">
+      <h3>My Blog</h3>
+      <p>
+      A full-stack blog application developed using Python (Django), React.js, and Bootstrap with user authentication, CRUD functionality, and dynamic content management.
+      </p>
+      <div class="links">
+        <a href="https://github.com/demo" target="_blank">GitHub</a> | 
+        <a href="https://example.com" target="_blank">Live Demo</a>
+      </div>
+    </div>
+
+    <!-- Project 4 -->
+    <div class="project">
+      <img src="https://via.placeholder.com/300x150" alt="Fresher Job Portal Screenshot" class="project-pic">
+      <h3>Fresher Job Portal</h3>
+      <p>
+      A job portal platform built using Python (Django) and Bootstrap, designed specifically for freshers to search for jobs. Recruiters can review candidate profiles and connect with them for interview opportunities.
+      </p>
+      <div class="links">
+        <a href="https://github.com/demo" target="_blank">GitHub</a> | 
+        <a href="https://example.com" target="_blank">Live Demo</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact">
+  <h2 class="section-title">Let's Connect</h2>
+  <p><b>Email:</b> zaherachikkeri@gmail.com</p>
+  <p><b>Phone:</b> +91 8884225673</p>
+  <p><b>Location:</b> Hubballi, Karnataka, India</p>
+  <p><b>Languages:</b> English | Kannada | Hindi | Urdu</p>
+</section>
+
+<footer>© 2026 Bibi Zahera M. Chikkeri — Designed to stand out.</footer>
+
+<button id="backTop">↑ Top</button>
+
+<script>
+// Smooth scroll
+function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+
+// Hero typing effect
+const typingText=document.getElementById("typing-text");
+const fullText="Hi, I'm Bibi Zahera";
+const name="Bibi Zahera";
+let index=0;
+function typeEffect(){
+  let typed;
+  if(index < fullText.indexOf(name)) typed = fullText.slice(0,index+1);
+  else {
+    const beforeName = fullText.slice(0,fullText.indexOf(name));
+    const namePart = fullText.slice(fullText.indexOf(name),index+1);
+    typed = beforeName + `<span class="name">${namePart}</span>`;
+  }
+  typingText.innerHTML = typed;
+  index++;
+  if(index>fullText.length){index=0;typingText.innerHTML="";}
+}
+setInterval(typeEffect,150);
+
+// About slider
+const aboutBoxes = document.querySelectorAll('.about-box');
+let currentIndex = 0;
+
+aboutBoxes.forEach((box, index) => {
+  box.style.transform = `translateX(${index * 100}%)`;
+});
+
+function showNextAbout() {
+  currentIndex++;
+
+  aboutBoxes.forEach((box) => {
+    box.style.transition = "transform 0.8s ease-in-out";
+    box.style.transform = `translateX(${(parseInt(box.style.transform.replace('translateX(', '')) - 100)}%)`;
+  });
+
+  // When last slide goes out completely, reset positions instantly
+  if (currentIndex === aboutBoxes.length) {
+    setTimeout(() => {
+      aboutBoxes.forEach((box, index) => {
+        box.style.transition = "none";
+        box.style.transform = `translateX(${index * 100}%)`;
+      });
+      currentIndex = 0;
+    }, 800);
+  }
+}
+
+setInterval(showNextAbout, 5000);
+
+
+// Reveal skill bars
+const skills=document.querySelectorAll(".skill");
+function revealSkills(){
+  const triggerBottom=window.innerHeight/1.2;
+  skills.forEach(skill=>{
+    const skillTop=skill.getBoundingClientRect().top;
+    const bar=skill.querySelector(".skill-fill");
+    if(skillTop<triggerBottom){skill.style.opacity="1";skill.style.transform="translateY(0)";bar.style.width=bar.style.width;}
+    else{skill.style.opacity="0";skill.style.transform="translateY(50px)";bar.style.width="0";}
+  });
+}
+window.addEventListener("scroll",revealSkills);
+revealSkills();
+
+// Reveal projects
+const projects=document.querySelectorAll(".project");
+function revealProjects(){
+  const triggerBottom=window.innerHeight/1.2;
+  projects.forEach(proj=>{
+    const top=proj.getBoundingClientRect().top;
+    if(top<triggerBottom){proj.style.opacity="1";proj.style.transform="translateY(0)";}
+  });
+}
+window.addEventListener("scroll",revealProjects);
+revealProjects();
+
+// Back to top
+const backTop=document.getElementById("backTop");
+window.addEventListener("scroll",()=>{backTop.style.display=(window.scrollY>300)?"block":"none";});
+backTop.addEventListener("click",()=>{window.scrollTo({top:0,behavior:"smooth"});});
+
+// Active nav highlight
+const sections=document.querySelectorAll("section");
+const navLinks=document.querySelectorAll("header nav a");
+window.addEventListener("scroll",()=>{
+  let current="";
+  sections.forEach(s=>{const top=s.offsetTop-150;if(pageYOffset>=top)current=s.getAttribute("id");});
+  navLinks.forEach(link=>{link.classList.remove("active");if(link.getAttribute("href")==`#${current}`)link.classList.add("active");});
+});
+</script>
+</body>
+</html>
